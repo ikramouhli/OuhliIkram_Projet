@@ -48,6 +48,12 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="EspaceEnseignant" asp-action="Index">Espace Enseignant</a>
                             </li>
                         }
+                        @if (User.IsInRole("Etudiant"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="EspaceEtudiant" asp-action="Index">Mon espace</a>
+                            </li>
+                        }
                     </ul>
                     <ul class="navbar-nav">
                         @if (User.Identity?.IsAuthenticated ?? false)

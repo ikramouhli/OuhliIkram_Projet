@@ -1,0 +1,39 @@
+@model IEnumerable<NoteEtudiantViewModel>
+@{
+    ViewData["Title"] = "Mes notes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Mes notes</h1>
+    <a asp-action="Index" class="btn btn-secondary">Retour au bulletin</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Matière</th>
+            <th>Coefficient</th>
+            <th>Valeur</th>
+            <th>Date d'évaluation</th>
+            <th>Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">Aucune note enregistrée.</td>
+            </tr>
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NomMatiere</td>
+                <td>@item.Coefficient</td>
+                <td>@item.Valeur.ToString("0.##")</td>
+                <td>@item.DateEvaluation.ToString("dd/MM/yyyy")</td>
+                <td>@Html.DisplayFor(m => item.TypeEvaluation)</td>
+            </tr>
+        }
+    </tbody>
+</table>

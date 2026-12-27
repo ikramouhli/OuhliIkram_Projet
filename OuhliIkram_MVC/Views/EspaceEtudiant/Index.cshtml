@@ -1,0 +1,89 @@
+@model BulletinViewModel
+@{
+    ViewData["Title"] = "Mon bulletin";
+}
+
+<h1>Mon bulletin</h1>
+
+<p>
+    <strong>@Model.NomComplet</strong> — Matricule @Model.Matricule — Classe @Model.NomClasse
+</p>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title">Moyenne générale</h5>
+                <p class="display-6 mb-0">
+                    @if (Model.MoyenneGenerale.HasValue)
+                    {
+                        @Model.MoyenneGenerale.Value.ToString("0.##")
+                        <span class="fs-6 text-muted">/ 20</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title">Absences</h5>
+                <p class="display-6 mb-0">@Model.NombreAbsences</p>
+                <p class="text-muted mb-0">dont @Model.NombreAbsencesNonJustifiees non justifiée(s)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Moyennes par matière</h2>
+
+@if (Model.MoyennesParMatiere.Count == 0)
+{
+    <div class="alert alert-info">Aucune note n'est enregistrée pour le moment.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Matière</th>
+                <th>Coefficient</th>
+                <th>Notes</th>
+                <th>Moyenne</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model.MoyennesParMatiere)
+            {
+                <tr>
+                    <td>@m.NomMatiere</td>
+                    <td>@m.Coefficient</td>
+                    <td>@m.NombreNotes</td>
+                    <td>
+                        @if (m.Moyenne.HasValue)
+                        {
+                            @m.Moyenne.Value.ToString("0.##")
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p class="text-muted">
+        Moyenne générale = somme (moyenne de la matière × coefficient) ÷ somme des coefficients.
+    </p>
+}
+
+<div class="mt-3">
+    <a asp-action="Notes" class="btn btn-outline-primary">Voir mes notes</a>
+    <a asp-action="Absences" class="btn btn-outline-secondary">Voir mes absences</a>
+</div>

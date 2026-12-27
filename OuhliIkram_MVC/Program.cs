@@ -43,6 +43,9 @@ builder.Services.AddScoped<IEnseignantEspaceService, EnseignantEspaceService>();
 builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddScoped<IAbsenceService, AbsenceService>();
 
+// Service de l'espace Étudiant (lecture seule).
+builder.Services.AddScoped<IEtudiantEspaceService, EtudiantEspaceService>();
+
 var app = builder.Build();
 
 // Données initiales : rôles et compte Administrateur (mot de passe via user-secrets).
