@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using OuhliIkram_MVC.Entity;
 
@@ -5,9 +7,10 @@ namespace OuhliIkram_MVC.Data;
 
 /// <summary>
 /// Contexte EF Core de l'application.
+/// Gère les tables métier + les tables Identity (utilisateurs et rôles).
 /// Configure les relations, les index uniques et les contraintes de base.
 /// </summary>
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<IdentityUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
