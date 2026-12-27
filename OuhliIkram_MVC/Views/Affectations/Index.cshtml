@@ -1,0 +1,44 @@
+@model IEnumerable<AffectationListItemViewModel>
+@{
+    ViewData["Title"] = "Affectations";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Affectations</h1>
+    <a asp-action="Create" class="btn btn-primary">Nouvelle affectation</a>
+</div>
+
+<p class="text-muted">
+    Une matière ne peut avoir qu'un seul enseignant par classe.
+</p>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Classe</th>
+            <th>Matière</th>
+            <th>Enseignant</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">Aucune affectation enregistrée.</td>
+            </tr>
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NomClasse</td>
+                <td>@item.NomMatiere</td>
+                <td>@item.NomEnseignant</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

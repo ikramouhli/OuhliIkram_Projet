@@ -40,6 +40,11 @@ public class Etudiant
     public int ClasseId { get; set; }
     public Classe Classe { get; set; } = null!;
 
+    // Lien vers le compte Identity (nullable : compte créé par l'Admin).
+    [StringLength(450)]
+    [Display(Name = "Compte utilisateur")]
+    public string? IdentityUserId { get; set; }
+
     // Navigation
     public ICollection<Note> Notes { get; set; } = new List<Note>();
     public ICollection<Absence> Absences { get; set; } = new List<Absence>();

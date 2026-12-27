@@ -1,0 +1,34 @@
+@model EnseignantListItemViewModel
+@{
+    ViewData["Title"] = "Supprimer un enseignant";
+    var bloque = Model.NombreAffectations > 0;
+}
+
+<h1>Supprimer un enseignant</h1>
+
+@if (bloque)
+{
+    <div class="alert alert-warning">
+        Suppression impossible : cet enseignant a <strong>@Model.NombreAffectations</strong> affectation(s).
+        Supprimez-les d'abord.
+    </div>
+}
+
+<h4>Confirmez-vous la suppression de « @Model.Prenom @Model.Nom » ?</h4>
+
+<p class="text-muted">
+    Le compte de connexion associé sera également supprimé.
+</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Spécialité</dt>
+    <dd class="col-sm-9">@Model.Specialite</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger" disabled="@bloque">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

@@ -30,6 +30,11 @@ public class Enseignant
     [Display(Name = "Spécialité")]
     public string? Specialite { get; set; }
 
+    // Lien vers le compte Identity (nullable : compte créé par l'Admin).
+    [StringLength(450)]
+    [Display(Name = "Compte utilisateur")]
+    public string? IdentityUserId { get; set; }
+
     // Navigation
     public ICollection<Affectation> Affectations { get; set; } = new List<Affectation>();
 }

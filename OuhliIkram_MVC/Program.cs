@@ -34,6 +34,9 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 builder.Services.AddScoped<IFiliereService, FiliereService>();
 builder.Services.AddScoped<IClasseService, ClasseService>();
 builder.Services.AddScoped<IMatiereService, MatiereService>();
+builder.Services.AddScoped<IEtudiantService, EtudiantService>();
+builder.Services.AddScoped<IEnseignantService, EnseignantService>();
+builder.Services.AddScoped<IAffectationService, AffectationService>();
 
 var app = builder.Build();
 
