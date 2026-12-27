@@ -1,0 +1,32 @@
+@model FiliereListItemViewModel
+@{
+    ViewData["Title"] = "Supprimer une filière";
+    var bloque = Model.NombreClasses > 0;
+}
+
+<h1>Supprimer une filière</h1>
+
+@if (bloque)
+{
+    <div class="alert alert-warning">
+        Suppression impossible : <strong>@Model.NombreClasses</strong> classe(s) sont rattachées à cette filière.
+        Supprimez-les d'abord.
+    </div>
+}
+
+<h4>Confirmez-vous la suppression de « @Model.Nom » ?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nom)</dt>
+    <dd class="col-sm-9">@Model.Nom</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Code)</dt>
+    <dd class="col-sm-9">@Model.Code</dd>
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger" disabled="@bloque">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

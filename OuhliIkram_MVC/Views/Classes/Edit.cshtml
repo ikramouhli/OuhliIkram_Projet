@@ -1,0 +1,42 @@
+@model ClasseFormViewModel
+@{
+    ViewData["Title"] = "Modifier une classe";
+}
+
+<h1>Modifier une classe</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Nom" class="form-label"></label>
+                <input asp-for="Nom" class="form-control" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Niveau" class="form-label"></label>
+                <input asp-for="Niveau" class="form-control" />
+                <span asp-validation-for="Niveau" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FiliereId" class="form-label"></label>
+                <select asp-for="FiliereId" asp-items="Model.Filieres" class="form-select">
+                    <option value="">-- Sélectionner une filière --</option>
+                </select>
+                <span asp-validation-for="FiliereId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

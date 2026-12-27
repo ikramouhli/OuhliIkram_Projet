@@ -1,0 +1,33 @@
+@model ClasseListItemViewModel
+@{
+    ViewData["Title"] = "Supprimer une classe";
+    var bloque = Model.NombreEtudiants > 0 || Model.NombreAffectations > 0;
+}
+
+<h1>Supprimer une classe</h1>
+
+@if (bloque)
+{
+    <div class="alert alert-warning">
+        Suppression impossible : cette classe contient
+        <strong>@Model.NombreEtudiants</strong> étudiant(s) et
+        <strong>@Model.NombreAffectations</strong> affectation(s). Supprimez-les d'abord.
+    </div>
+}
+
+<h4>Confirmez-vous la suppression de « @Model.Nom » ?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nom)</dt>
+    <dd class="col-sm-9">@Model.Nom</dd>
+    <dt class="col-sm-3">Niveau</dt>
+    <dd class="col-sm-9">@Model.Niveau</dd>
+    <dt class="col-sm-3">Filière</dt>
+    <dd class="col-sm-9">@Model.NomFiliere</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger" disabled="@bloque">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

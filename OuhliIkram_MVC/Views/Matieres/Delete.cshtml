@@ -1,0 +1,34 @@
+@model MatiereListItemViewModel
+@{
+    ViewData["Title"] = "Supprimer une matière";
+    var bloque = Model.NombreAffectations > 0 || Model.NombreNotes > 0 || Model.NombreAbsences > 0;
+}
+
+<h1>Supprimer une matière</h1>
+
+@if (bloque)
+{
+    <div class="alert alert-warning">
+        Suppression impossible : cette matière est liée à
+        <strong>@Model.NombreAffectations</strong> affectation(s),
+        <strong>@Model.NombreNotes</strong> note(s) et
+        <strong>@Model.NombreAbsences</strong> absence(s). Supprimez-les d'abord.
+    </div>
+}
+
+<h4>Confirmez-vous la suppression de « @Model.Nom » ?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nom)</dt>
+    <dd class="col-sm-9">@Model.Nom</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Code)</dt>
+    <dd class="col-sm-9">@Model.Code</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Coefficient)</dt>
+    <dd class="col-sm-9">@Model.Coefficient</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger" disabled="@bloque">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

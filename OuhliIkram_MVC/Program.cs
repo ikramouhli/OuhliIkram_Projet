@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OuhliIkram_MVC.Data;
+using OuhliIkram_MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +29,11 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
+
+// Services applicatifs (CRUD).
+builder.Services.AddScoped<IFiliereService, FiliereService>();
+builder.Services.AddScoped<IClasseService, ClasseService>();
+builder.Services.AddScoped<IMatiereService, MatiereService>();
 
 var app = builder.Build();
 
