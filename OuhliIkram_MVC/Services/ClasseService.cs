@@ -16,10 +16,23 @@ public class ClasseService : IClasseService
         _context = context;
     }
 
-    public async Task<List<ClasseListItemViewModel>> GetAllAsync()
+    public async Task<PagedResult<ClasseListItemViewModel>> GetAllAsync(string? search, int page, int pageSize)
     {
-        return await _context.Classes
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        var query = _context.Classes.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var terme = search.Trim();
+            query = query.Where(c => c.Nom.Contains(terme) || c.Niveau.Contains(terme) || c.Filiere.Nom.Contains(terme));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
             .OrderBy(c => c.Nom)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(c => new ClasseListItemViewModel
             {
                 Id = c.Id,
@@ -30,6 +43,8 @@ public class ClasseService : IClasseService
                 NombreAffectations = c.Affectations.Count
             })
             .ToListAsync();
+
+        return PagedResult<ClasseListItemViewModel>.Create(items, page, pageSize, total, search);
     }
 
     public async Task<ClasseListItemViewModel?> GetListItemAsync(int id)

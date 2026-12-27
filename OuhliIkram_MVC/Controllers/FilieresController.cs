@@ -18,10 +18,10 @@ public class FilieresController : Controller
         _filiereService = filiereService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? search, int page = 1)
     {
-        var filieres = await _filiereService.GetAllAsync();
-        return View(filieres);
+        var result = await _filiereService.GetAllAsync(search, page, 10);
+        return View(result);
     }
 
     [HttpGet]

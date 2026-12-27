@@ -16,10 +16,26 @@ public class AffectationService : IAffectationService
         _context = context;
     }
 
-    public async Task<List<AffectationListItemViewModel>> GetAllAsync()
+    public async Task<PagedResult<AffectationListItemViewModel>> GetAllAsync(string? search, int page, int pageSize)
     {
-        return await _context.Affectations
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        var query = _context.Affectations.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var terme = search.Trim();
+            query = query.Where(a => a.Classe.Nom.Contains(terme)
+                || a.Matiere.Nom.Contains(terme)
+                || a.Enseignant.Nom.Contains(terme)
+                || a.Enseignant.Prenom.Contains(terme));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
             .OrderBy(a => a.Classe.Nom).ThenBy(a => a.Matiere.Nom)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(a => new AffectationListItemViewModel
             {
                 Id = a.Id,
@@ -28,6 +44,22 @@ public class AffectationService : IAffectationService
                 NomEnseignant = a.Enseignant.Nom + " " + a.Enseignant.Prenom
             })
             .ToListAsync();
+
+        return PagedResult<AffectationListItemViewModel>.Create(items, page, pageSize, total, search);
+    }
+
+    public async Task<AffectationListItemViewModel?> GetListItemAsync(int id)
+    {
+        return await _context.Affectations
+            .Where(a => a.Id == id)
+            .Select(a => new AffectationListItemViewModel
+            {
+                Id = a.Id,
+                NomClasse = a.Classe.Nom,
+                NomMatiere = a.Matiere.Nom,
+                NomEnseignant = a.Enseignant.Nom + " " + a.Enseignant.Prenom
+            })
+            .FirstOrDefaultAsync();
     }
 
     public async Task<AffectationFormViewModel?> GetFormAsync(int id)

@@ -21,10 +21,23 @@ public class EtudiantService : IEtudiantService
         _userManager = userManager;
     }
 
-    public async Task<List<EtudiantListItemViewModel>> GetAllAsync()
+    public async Task<PagedResult<EtudiantListItemViewModel>> GetAllAsync(string? search, int page, int pageSize)
     {
-        return await _context.Etudiants
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        var query = _context.Etudiants.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var terme = search.Trim();
+            query = query.Where(e => e.Nom.Contains(terme) || e.Prenom.Contains(terme) || e.Matricule.Contains(terme) || e.Email.Contains(terme));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
             .OrderBy(e => e.Nom).ThenBy(e => e.Prenom)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(e => new EtudiantListItemViewModel
             {
                 Id = e.Id,
@@ -38,6 +51,8 @@ public class EtudiantService : IEtudiantService
                 ACompte = e.IdentityUserId != null
             })
             .ToListAsync();
+
+        return PagedResult<EtudiantListItemViewModel>.Create(items, page, pageSize, total, search);
     }
 
     public async Task<EtudiantListItemViewModel?> GetListItemAsync(int id)

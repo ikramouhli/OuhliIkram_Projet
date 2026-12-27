@@ -18,10 +18,10 @@ public class MatieresController : Controller
         _matiereService = matiereService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? search, int page = 1)
     {
-        var matieres = await _matiereService.GetAllAsync();
-        return View(matieres);
+        var result = await _matiereService.GetAllAsync(search, page, 10);
+        return View(result);
     }
 
     [HttpGet]

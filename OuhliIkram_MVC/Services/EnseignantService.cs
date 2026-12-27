@@ -20,10 +20,23 @@ public class EnseignantService : IEnseignantService
         _userManager = userManager;
     }
 
-    public async Task<List<EnseignantListItemViewModel>> GetAllAsync()
+    public async Task<PagedResult<EnseignantListItemViewModel>> GetAllAsync(string? search, int page, int pageSize)
     {
-        return await _context.Enseignants
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        var query = _context.Enseignants.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var terme = search.Trim();
+            query = query.Where(e => e.Nom.Contains(terme) || e.Prenom.Contains(terme) || e.Email.Contains(terme));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
             .OrderBy(e => e.Nom).ThenBy(e => e.Prenom)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(e => new EnseignantListItemViewModel
             {
                 Id = e.Id,
@@ -35,6 +48,8 @@ public class EnseignantService : IEnseignantService
                 ACompte = e.IdentityUserId != null
             })
             .ToListAsync();
+
+        return PagedResult<EnseignantListItemViewModel>.Create(items, page, pageSize, total, search);
     }
 
     public async Task<EnseignantListItemViewModel?> GetListItemAsync(int id)

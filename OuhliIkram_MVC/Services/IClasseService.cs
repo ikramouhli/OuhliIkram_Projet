@@ -9,7 +9,7 @@ namespace OuhliIkram_MVC.Services;
 /// </summary>
 public interface IClasseService
 {
-    Task<List<ClasseListItemViewModel>> GetAllAsync();
+    Task<PagedResult<ClasseListItemViewModel>> GetAllAsync(string? search, int page, int pageSize);
 
     Task<ClasseListItemViewModel?> GetListItemAsync(int id);
 

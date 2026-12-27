@@ -46,6 +46,9 @@ builder.Services.AddScoped<IAbsenceService, AbsenceService>();
 // Service de l'espace Étudiant (lecture seule).
 builder.Services.AddScoped<IEtudiantEspaceService, EtudiantEspaceService>();
 
+// Service du tableau de bord Administrateur.
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+
 var app = builder.Build();
 
 // Données initiales : rôles et compte Administrateur (mot de passe via user-secrets).

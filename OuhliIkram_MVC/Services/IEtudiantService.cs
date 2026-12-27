@@ -9,7 +9,7 @@ namespace OuhliIkram_MVC.Services;
 /// </summary>
 public interface IEtudiantService
 {
-    Task<List<EtudiantListItemViewModel>> GetAllAsync();
+    Task<PagedResult<EtudiantListItemViewModel>> GetAllAsync(string? search, int page, int pageSize);
 
     Task<EtudiantListItemViewModel?> GetListItemAsync(int id);
 

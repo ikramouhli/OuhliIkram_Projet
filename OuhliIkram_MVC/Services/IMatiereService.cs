@@ -8,7 +8,7 @@ namespace OuhliIkram_MVC.Services;
 /// </summary>
 public interface IMatiereService
 {
-    Task<List<MatiereListItemViewModel>> GetAllAsync();
+    Task<PagedResult<MatiereListItemViewModel>> GetAllAsync(string? search, int page, int pageSize);
 
     Task<MatiereListItemViewModel?> GetListItemAsync(int id);
 

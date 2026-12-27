@@ -1,0 +1,24 @@
+@model PaginationViewModel
+@{
+    var previousDisabled = Model.Page <= 1;
+    var nextDisabled = Model.Page >= Model.TotalPages;
+}
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Pagination">
+        <ul class="pagination">
+            <li class="page-item @(previousDisabled ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@(Model.Page - 1)">Précédent</a>
+            </li>
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@p">@p</a>
+                </li>
+            }
+            <li class="page-item @(nextDisabled ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@(Model.Page + 1)">Suivant</a>
+            </li>
+        </ul>
+    </nav>
+}

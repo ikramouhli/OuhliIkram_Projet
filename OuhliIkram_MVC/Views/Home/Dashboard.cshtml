@@ -1,0 +1,77 @@
+@model DashboardAdminViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<h1 class="mb-4">Tableau de bord</h1>
+
+<div class="row g-4">
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreFilieres</div>
+                <div class="stat-libelle">Filières</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreClasses</div>
+                <div class="stat-libelle">Classes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreMatieres</div>
+                <div class="stat-libelle">Matières</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreEtudiants</div>
+                <div class="stat-libelle">Étudiants</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreEnseignants</div>
+                <div class="stat-libelle">Enseignants</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreAffectations</div>
+                <div class="stat-libelle">Affectations</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreNotes</div>
+                <div class="stat-libelle">Notes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card stat-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="stat-valeur">@Model.NombreAbsences</div>
+                <div class="stat-libelle">Absences</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-controller="Filieres" asp-action="Index" class="btn btn-outline-success">Gérer les référentiels</a>
+</div>

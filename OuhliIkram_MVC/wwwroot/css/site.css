@@ -1,5 +1,16 @@
+:root {
+  /* Vert sauge et menthe */
+  --vert-principal: #56755E; /* barre et boutons (texte blanc) */
+  --vert-titre: #3F5A47;     /* survol et titres */
+  --vert-surface: #DCEBDD;   /* cartes mises en avant et en-têtes de tableaux */
+  --fond-page: #F5F9F5;      /* fond des pages */
+  --bordure: #B7CBB5;        /* bordures */
+}
+
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,31 +19,198 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
   margin-bottom: 60px;
+  background-color: var(--fond-page);
+  color: #2b332c;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+/* ---------- Titres ---------- */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--vert-titre);
+}
+
+/* ---------- Liens ---------- */
+a {
+  color: var(--vert-principal);
+}
+
+a:hover {
+  color: var(--vert-titre);
+}
+
+/* ---------- Barre de navigation ---------- */
+.navbar-green {
+  background-color: var(--vert-principal) !important;
+}
+
+.navbar-green .navbar-brand,
+.navbar-green .nav-link,
+.navbar-green .navbar-toggler-icon {
+  color: #ffffff !important;
+}
+
+.navbar-green .navbar-brand {
+  font-weight: 600;
+}
+
+.navbar-green .nav-link:hover,
+.navbar-green .nav-link:focus {
+  color: var(--vert-surface) !important;
+}
+
+.navbar-green .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-green .dropdown-menu {
+  border-color: var(--bordure);
+}
+
+.navbar-green .dropdown-item.active,
+.navbar-green .dropdown-item:active {
+  background-color: var(--vert-principal);
+}
+
+/* ---------- Boutons ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--vert-principal);
+  --bs-btn-border-color: var(--vert-principal);
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-bg: var(--vert-titre);
+  --bs-btn-hover-border-color: var(--vert-titre);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--vert-titre);
+  --bs-btn-active-border-color: var(--vert-titre);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-focus-shadow-rgb: 86, 117, 94;
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--vert-principal);
+  --bs-btn-border-color: var(--vert-principal);
+  --bs-btn-hover-bg: var(--vert-principal);
+  --bs-btn-hover-border-color: var(--vert-principal);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--vert-titre);
+  --bs-btn-active-border-color: var(--vert-titre);
+  --bs-btn-active-color: #ffffff;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--vert-principal);
+}
+
+/* ---------- Tableaux ---------- */
+.table {
+  --bs-table-border-color: var(--bordure);
+}
+
+.table > thead {
+  background-color: var(--vert-surface);
+  color: var(--vert-titre);
+}
+
+.table > thead th {
+  border-color: var(--bordure);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: var(--fond-page);
+}
+
+.table-hover > tbody > tr:hover > * {
+  --bs-table-accent-bg: var(--vert-surface);
+}
+
+/* ---------- Pagination ---------- */
+.page-link {
+  color: var(--vert-principal);
+}
+
+.page-item.active .page-link {
+  background-color: var(--vert-principal);
+  border-color: var(--vert-principal);
+  color: #ffffff;
+}
+
+/* ---------- Accents Bootstrap (badges, alertes) ---------- */
+.badge.bg-success {
+  background-color: var(--vert-principal) !important;
+  color: #ffffff !important;
+}
+
+.alert-success {
+  --bs-alert-color: var(--vert-titre);
+  --bs-alert-bg: var(--vert-surface);
+  --bs-alert-border-color: var(--bordure);
+  --bs-alert-link-color: var(--vert-titre);
+}
+
+/* ---------- En-tête sobre de la page d'accueil ---------- */
+.hero {
+  background-color: var(--vert-surface);
+  color: var(--vert-titre);
+  border: 1px solid var(--bordure);
+}
+
+/* ---------- Cartes mises en avant ---------- */
+.stat-card {
+  background-color: var(--vert-surface);
+  border: 1px solid var(--bordure);
+  border-top: 4px solid var(--vert-principal);
+}
+
+.stat-valeur {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--vert-titre);
+  line-height: 1;
+}
+
+.stat-libelle {
+  margin-top: 0.35rem;
+  color: var(--vert-titre);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Cartes ---------- */
+.card {
+  border-color: var(--bordure);
+}
+
+/* ---------- Connexion centrée dans une carte ---------- */
+.login-wrapper {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ---------- Pied de page ---------- */
+.footer {
+  background-color: #ffffff;
+}
+
+/* ---------- Formulaires ---------- */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
 }

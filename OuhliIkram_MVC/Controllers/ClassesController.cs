@@ -18,10 +18,10 @@ public class ClassesController : Controller
         _classeService = classeService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? search, int page = 1)
     {
-        var classes = await _classeService.GetAllAsync();
-        return View(classes);
+        var result = await _classeService.GetAllAsync(search, page, 10);
+        return View(result);
     }
 
     [HttpGet]

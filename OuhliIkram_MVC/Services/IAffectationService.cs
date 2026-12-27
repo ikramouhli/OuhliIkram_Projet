@@ -9,7 +9,9 @@ namespace OuhliIkram_MVC.Services;
 /// </summary>
 public interface IAffectationService
 {
-    Task<List<AffectationListItemViewModel>> GetAllAsync();
+    Task<PagedResult<AffectationListItemViewModel>> GetAllAsync(string? search, int page, int pageSize);
+
+    Task<AffectationListItemViewModel?> GetListItemAsync(int id);
 
     Task<AffectationFormViewModel?> GetFormAsync(int id);
 

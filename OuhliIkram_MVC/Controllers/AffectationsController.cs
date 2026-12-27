@@ -18,10 +18,10 @@ public class AffectationsController : Controller
         _affectationService = affectationService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? search, int page = 1)
     {
-        var affectations = await _affectationService.GetAllAsync();
-        return View(affectations);
+        var result = await _affectationService.GetAllAsync(search, page, 10);
+        return View(result);
     }
 
     [HttpGet]
@@ -85,8 +85,7 @@ public class AffectationsController : Controller
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
-        var model = await _affectationService.GetAllAsync();
-        var affectation = model.FirstOrDefault(a => a.Id == id);
+        var affectation = await _affectationService.GetListItemAsync(id);
         if (affectation is null)
         {
             return NotFound();

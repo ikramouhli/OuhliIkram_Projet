@@ -15,10 +15,23 @@ public class MatiereService : IMatiereService
         _context = context;
     }
 
-    public async Task<List<MatiereListItemViewModel>> GetAllAsync()
+    public async Task<PagedResult<MatiereListItemViewModel>> GetAllAsync(string? search, int page, int pageSize)
     {
-        return await _context.Matieres
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        var query = _context.Matieres.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var terme = search.Trim();
+            query = query.Where(m => m.Nom.Contains(terme) || m.Code.Contains(terme));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
             .OrderBy(m => m.Nom)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(m => new MatiereListItemViewModel
             {
                 Id = m.Id,
@@ -30,6 +43,8 @@ public class MatiereService : IMatiereService
                 NombreAbsences = m.Absences.Count
             })
             .ToListAsync();
+
+        return PagedResult<MatiereListItemViewModel>.Create(items, page, pageSize, total, search);
     }
 
     public async Task<MatiereListItemViewModel?> GetListItemAsync(int id)

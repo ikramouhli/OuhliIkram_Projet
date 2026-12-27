@@ -15,10 +15,23 @@ public class FiliereService : IFiliereService
         _context = context;
     }
 
-    public async Task<List<FiliereListItemViewModel>> GetAllAsync()
+    public async Task<PagedResult<FiliereListItemViewModel>> GetAllAsync(string? search, int page, int pageSize)
     {
-        return await _context.Filieres
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        var query = _context.Filieres.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var terme = search.Trim();
+            query = query.Where(f => f.Nom.Contains(terme) || f.Code.Contains(terme));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
             .OrderBy(f => f.Nom)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(f => new FiliereListItemViewModel
             {
                 Id = f.Id,
@@ -28,6 +41,8 @@ public class FiliereService : IFiliereService
                 NombreClasses = f.Classes.Count
             })
             .ToListAsync();
+
+        return PagedResult<FiliereListItemViewModel>.Create(items, page, pageSize, total, search);
     }
 
     public async Task<FiliereListItemViewModel?> GetListItemAsync(int id)

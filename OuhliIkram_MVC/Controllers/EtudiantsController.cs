@@ -19,10 +19,10 @@ public class EtudiantsController : Controller
         _etudiantService = etudiantService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? search, int page = 1)
     {
-        var etudiants = await _etudiantService.GetAllAsync();
-        return View(etudiants);
+        var result = await _etudiantService.GetAllAsync(search, page, 10);
+        return View(result);
     }
 
     [HttpGet]

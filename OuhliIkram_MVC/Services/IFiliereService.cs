@@ -8,7 +8,7 @@ namespace OuhliIkram_MVC.Services;
 /// </summary>
 public interface IFiliereService
 {
-    Task<List<FiliereListItemViewModel>> GetAllAsync();
+    Task<PagedResult<FiliereListItemViewModel>> GetAllAsync(string? search, int page, int pageSize);
 
     Task<FiliereListItemViewModel?> GetListItemAsync(int id);
 
