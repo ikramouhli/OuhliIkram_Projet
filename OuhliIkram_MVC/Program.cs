@@ -38,6 +38,11 @@ builder.Services.AddScoped<IEtudiantService, EtudiantService>();
 builder.Services.AddScoped<IEnseignantService, EnseignantService>();
 builder.Services.AddScoped<IAffectationService, AffectationService>();
 
+// Services de l'espace Enseignant (notes et absences).
+builder.Services.AddScoped<IEnseignantEspaceService, EnseignantEspaceService>();
+builder.Services.AddScoped<INoteService, NoteService>();
+builder.Services.AddScoped<IAbsenceService, AbsenceService>();
+
 var app = builder.Build();
 
 // Données initiales : rôles et compte Administrateur (mot de passe via user-secrets).

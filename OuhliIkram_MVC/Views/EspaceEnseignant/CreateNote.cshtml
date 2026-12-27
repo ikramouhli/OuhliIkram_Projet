@@ -1,0 +1,48 @@
+@model NoteFormViewModel
+@{
+    ViewData["Title"] = "Nouvelle note";
+}
+
+<h1>Nouvelle note — @ViewData["NomClasse"] / @ViewData["NomMatiere"]</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="CreateNote" method="post">
+            <input type="hidden" asp-for="AffectationId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="EtudiantId" class="form-label"></label>
+                <select asp-for="EtudiantId" asp-items="Model.Etudiants" class="form-select">
+                    <option value="">-- Sélectionner un étudiant --</option>
+                </select>
+                <span asp-validation-for="EtudiantId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Valeur" class="form-label"></label>
+                <input asp-for="Valeur" class="form-control" />
+                <span asp-validation-for="Valeur" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DateEvaluation" class="form-label"></label>
+                <input asp-for="DateEvaluation" type="date" class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="DateEvaluation" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TypeEvaluation" class="form-label"></label>
+                <select asp-for="TypeEvaluation" asp-items="Html.GetEnumSelectList<TypeEvaluation>()" class="form-select"></select>
+                <span asp-validation-for="TypeEvaluation" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a asp-action="Notes" asp-route-affectationId="@Model.AffectationId" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

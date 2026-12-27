@@ -1,0 +1,52 @@
+@model IEnumerable<NoteListItemViewModel>
+@{
+    ViewData["Title"] = "Notes";
+    var affectationId = ViewData["AffectationId"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Notes — @ViewData["NomClasse"] / @ViewData["NomMatiere"]</h1>
+    <a asp-action="CreateNote" asp-route-affectationId="@affectationId" class="btn btn-primary">Nouvelle note</a>
+</div>
+
+<table class="table table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Matricule</th>
+            <th>Étudiant</th>
+            <th>Valeur</th>
+            <th>Date d'évaluation</th>
+            <th>Type</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">Aucune note enregistrée.</td>
+            </tr>
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Matricule</td>
+                <td>@item.NomEtudiant</td>
+                <td>@item.Valeur.ToString("0.##")</td>
+                <td>@item.DateEvaluation.ToString("dd/MM/yyyy")</td>
+                <td>@Html.DisplayFor(m => item.TypeEvaluation)</td>
+                <td class="text-end">
+                    <a asp-action="EditNote" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                    <form asp-action="DeleteNote" method="post" class="d-inline"
+                          onsubmit="return confirm('Supprimer cette note ?');">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input type="hidden" name="affectationId" value="@affectationId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Retour à mes classes</a>
