@@ -198,6 +198,20 @@ a:hover {
   max-width: 420px;
 }
 
+/* ---------- Carte d'accueil (visiteur non connecté) ---------- */
+.accueil-wrapper {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accueil-card {
+  width: 100%;
+  max-width: 420px;
+  border-top: 3px solid var(--vert-principal);
+}
+
 /* ---------- Pied de page ---------- */
 .footer {
   background-color: #ffffff;

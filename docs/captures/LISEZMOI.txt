@@ -1,0 +1,14 @@
+# Captures d'écran
+
+Ce dossier est réservé aux captures d'écran de l'application, référencées dans le `README.md`.
+
+Placer ici les images (format `.png`, largeur conseillée 1280 px) :
+
+| Fichier attendu | Écran à capturer |
+|---|---|
+| `accueil.png` | Page d'accueil « Gestion d'École » |
+| `connexion.png` | Page de connexion centrée |
+| `dashboard-admin.png` | Tableau de bord Administrateur (cartes de statistiques) |
+| `referentiels-filieres.png` | Liste des filières avec recherche et pagination |
+| `espace-enseignant.png` | Espace Enseignant (notes / absences) |
+| `espace-etudiant.png` | Bulletin de l'Étudiant (moyennes) |
